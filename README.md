@@ -2,7 +2,10 @@
 
 Uma linguagem de programação normal, feita à mão.
 
-Sem ser para IA. Sem ser de startup. Só uma linguagem — sintaxe clara, tipos explícitos e um compilador que eu mesmo estou construindo, peça por peça.
+Sem ser para IA. Sem ser de startup. Só uma linguagem — sintaxe clara,
+tipos explícitos e um compilador construído peça por peça.
+
+Site: https://csh32.github.io/rolkan-lang/
 
 ## Como ela se parece
 
@@ -11,34 +14,33 @@ const string text = "Você é feliz";
 print text
 ```
 
-- `const` declara uma constante
-- o tipo vem explícito: `string`, `int`, `bool`
-- `print` mostra o valor
+## Documentação
 
-## Como funciona por dentro
+Para humano, em Markdown interpretado:
 
-O compilador é escrito em TypeScript e trabalha em etapas:
+- [LANGUAGE.md](LANGUAGE.md) — referência da linguagem: declaração,
+  tipos, `print`, palavras e símbolos, e o que ainda não existe
+- [COMPILADOR.md](COMPILADOR.md) — as três etapas: tokenizer, parser
+  e interpretador
+- [ARCHITECTURE.md](ARCHITECTURE.md) — o desenho do projeto e as
+  decisões
+- [SECURITY.md](SECURITY.md) — segurança do compilador e do repositório
+- [docs/guia.md](docs/guia.md) — guia de uso
+- [docs/arquitetura.md](docs/arquitetura.md) — arquitetura detalhada
+- [docs/exemplo.md](docs/exemplo.md) — exemplo explicado linha por linha
+- [docs/recomendacoes.md](docs/recomendacoes.md) — recomendações para
+  o futuro
 
-1. **Tokenizer** — lê o código e fatia em tokens. Cada item da lista é um objeto com um campo só: `{ expr }` para palavra-chave e símbolo, `{ value }` para nome e valor:
+Para agente de IA, em texto puro:
 
-   ```json
-   [
-     { "expr": "__Const" },
-     { "expr": "__String" },
-     { "value": "text" },
-     { "expr": "__Equal" },
-     { "value": "Você é feliz" },
-     { "expr": "__Print" },
-     { "value": "text" }
-   ]
-   ```
-
-2. **Parser** — lê os tokens e monta a árvore do programa
-3. **Interpretador** — executa a árvore, sabendo exatamente onde cada erro acontece
-
-Trabalhar com tokens estruturados deixa o erro fácil de localizar e a memória fácil de rastrear: cada valor nasce num passo conhecido.
-
-Detalhes em [ARCHITECTURE.md](ARCHITECTURE.md).
+- [AGENTS.md](AGENTS.md) — regras do repositório para agentes
+- [docs/guia.txt](docs/guia.txt)
+- [docs/arquitetura.txt](docs/arquitetura.txt)
+- [docs/exemplo.txt](docs/exemplo.txt)
+- [docs/recomendacoes.txt](docs/recomendacoes.txt)
+- [docs/linguagem.txt](docs/linguagem.txt)
+- [docs/compilador.txt](docs/compilador.txt)
+- [docs/seguranca.txt](docs/seguranca.txt)
 
 ## Estado atual
 
