@@ -3,47 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rolkan — uma linguagem normal, feita à mão</title>
-<meta name="description" content="Rolkan é uma linguagem de programação normal, feita à mão. Sem ser para IA. Sem ser de startup. Só uma linguagem.">
+<title>Rolkan</title>
+<meta name="description" content="Rolkan — uma linguagem normal, feita à mão. Sintaxe clara, tipos explícitos, erro fácil de localizar.">
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<header>
-  <strong>Rolkan</strong>
-  <nav>
-    <a href="#como">Como ela se parece</a>
-    <a href="#dentro">Por dentro</a>
-    <a href="#estado">Estado</a>
-    <a href="https://github.com/csh32/rolkan-lang">GitHub</a>
-  </nav>
-</header>
-
 <main>
-  <section class="hero">
-    <h1>Uma linguagem normal,<br>feita à mão.</h1>
-    <p>Sem ser para IA. Sem ser de startup. Só uma linguagem — sintaxe clara, tipos explícitos e um compilador construído peça por peça.</p>
-  </section>
+  <h1>Rolkan</h1>
 
-  <section id="como">
-    <h2>Como ela se parece</h2>
-    <pre><code>const string text = "Você é feliz";
+  <p class="tagline">uma linguagem <strong>normal</strong>, feita <strong>à mão</strong></p>
+  <p class="specs"><strong>tipos</strong> explícitos · <strong>tokens</strong> estruturados · <strong>erro</strong> localizado · <strong>sintaxe</strong> clara</p>
+
+  <p>Sem ser para IA. Sem ser de startup. Só uma linguagem — feita para humano escrever e humano ler, com um compilador construído peça por peça.</p>
+  <p>Isso é a Rolkan. E nada além disso.</p>
+
+  <h2>1. Rolkan é <strong>CLARA</strong>.</h2>
+  <p>O tipo vem escrito, a constante se declara, o <code>print</code> mostra. Nada escondido:</p>
+  <pre><code>const string text = "Você é feliz";
 print text</code></pre>
-    <ul>
-      <li><code>const</code> declara uma constante</li>
-      <li>o tipo vem explícito: <code>string</code>, <code>int</code>, <code>bool</code></li>
-      <li><code>print</code> mostra o valor</li>
-    </ul>
-  </section>
 
-  <section id="dentro">
-    <h2>Por dentro</h2>
-    <p>O compilador é escrito em TypeScript e trabalha em três etapas:</p>
-    <ol>
-      <li><strong>Tokenizer</strong> — fatia o código em tokens. Cada item é um objeto de um campo só: <code>{ expr }</code> para palavra-chave e símbolo, <code>{ value }</code> para nome e valor.</li>
-      <li><strong>Parser</strong> — lê os tokens e monta a árvore do programa.</li>
-      <li><strong>Interpretador</strong> — executa a árvore, sabendo exatamente onde cada erro acontece.</li>
-    </ol>
-    <pre><code>[
+  <h2>2. Rolkan é <strong>ESTRUTURADA</strong>.</h2>
+  <p>O tokenizer fatia o código em objetos de um campo só: <code>{ expr }</code> para palavra-chave e símbolo, <code>{ value }</code> para nome e valor. O parser lê essa lista e monta a árvore do programa.</p>
+  <pre><code>[
   { "expr": "__Const" },
   { "expr": "__String" },
   { "value": "text" },
@@ -52,23 +33,29 @@ print text</code></pre>
   { "expr": "__Print" },
   { "value": "text" }
 ]</code></pre>
-    <p>Tokens estruturados deixam o erro fácil de localizar e a memória fácil de rastrear: cada valor nasce num passo conhecido.</p>
-  </section>
 
-  <section id="estado">
-    <h2>Estado atual</h2>
-    <p>Em construção. A v1 mira o caminho completo de ponta a ponta:</p>
-    <ul class="check">
-      <li class="done">Tokenizer separando <code>const</code>, tipos, nomes, <code>=</code> e <code>print</code></li>
-      <li>String com espaço como um token só</li>
-      <li>Parser montando a árvore do programa</li>
-      <li>Interpretador executando <code>const</code> + <code>print</code></li>
-      <li>Funções</li>
-    </ul>
-    <p>Imperfeito por enquanto, e tudo bem: primeiro funcionando, depois bonito.</p>
-  </section>
+  <h2>3. Rolkan <strong>LOCALIZA</strong> o erro.</h2>
+  <p>Cada instrução é um passo conhecido. Se quebrar, o interpretador sabe dizer onde quebrou — e cada valor nasce num passo conhecido e morre quando sai de escopo, então dá para rastrear a memória.</p>
+
+  <h2>4. Comece.</h2>
+  <h3>4.1. Veja o exemplo</h3>
+  <p>O programa de exemplo mora em <a href="https://github.com/csh32/rolkan-lang/blob/main/Program/example.rolk">Program/example.rolk</a>, e os tokens dele em <a href="https://github.com/csh32/rolkan-lang/blob/main/Program/example.json">Program/example.json</a>.</p>
+  <h3>4.2. Leia a arquitetura</h3>
+  <p>Tokenizer, parser e interpretador, e o porquê de cada decisão: <a href="https://github.com/csh32/rolkan-lang/blob/main/ARCHITECTURE.md">ARCHITECTURE.md</a>.</p>
+  <h3>4.3. Acompanhe a v1</h3>
+  <ul class="check">
+    <li class="done">Tokenizer separando <code>const</code>, tipos, nomes, <code>=</code> e <code>print</code></li>
+    <li>String com espaço como um token só</li>
+    <li>Parser montando a árvore do programa</li>
+    <li>Interpretador executando <code>const</code> + <code>print</code></li>
+    <li>Funções</li>
+  </ul>
+  <p>Imperfeito por enquanto, e tudo bem: primeiro funcionando, depois bonito.</p>
+
+  <h2>5. Referências.</h2>
+  <p>Repositório: <a href="https://github.com/csh32/rolkan-lang">csh32/rolkan-lang</a> no GitHub.</p>
+  <p>A Rolkan ainda está nascendo. Espere bugs — e, se achar um, conte.</p>
 </main>
-
 <footer>
   <p>Rolkan — feita à mão, sem hype.</p>
 </footer>
