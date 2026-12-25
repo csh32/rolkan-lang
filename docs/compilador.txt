@@ -1,0 +1,58 @@
+COMPILADOR DA ROLKAN
+====================
+
+Texto puro para inteligencia artificial ler e codar.
+A versao para humano e COMPILADOR.md, na raiz do repositorio.
+
+ENTRADA E SAIDA
+---------------
+
+- Entrada: arquivo .rolk, texto puro.
+- Saida da v1: o programa executado, com erro claro quando algo quebra.
+- Saida futura: bytecode compacto para interpretador pequeno, inclusive
+  em placa como a ESP32.
+
+ETAPA 1: TOKENIZER
+------------------
+
+Fatia o codigo em tokens. Cada item e um objeto de um campo so:
+
+[
+  { "expr": "__Const" },
+  { "expr": "__String" },
+  { "value": "text" },
+  { "expr": "__Equal" },
+  { "value": "Voce e feliz" },
+  { "expr": "__Print" },
+  { "value": "text" }
+]
+
+Regras:
+
+- Palavra-chave e simbolo viram { expr } com nome interno __Algo.
+- Nome, numero e texto entre aspas viram { value }.
+- Texto entre aspas e um valor so, mesmo com espaco dentro.
+- Espaco, quebra de linha e tab separam, mas nao viram token.
+- Caractere desconhecido e erro com posicao, nunca loop infinito.
+
+Limite conhecido da v1: separa por espaco e quebra string com espaco.
+Correcao: ler caractere por caractere.
+
+ETAPA 2: PARSER
+---------------
+
+Le os tokens e monta a arvore do programa. Cada comando e um objeto
+dizendo o que e, com os pedacos dentro como objetos filhos. Sequencia
+que nao faz sentido vira erro dizendo o que era esperado.
+
+ETAPA 3: INTERPRETADOR
+----------------------
+
+Executa a arvore de cima para baixo. Cada instrucao e um passo
+conhecido: erro aponta o lugar exato, memoria rastreavel por escopo.
+
+EM QUE LINGUAGEM
+----------------
+
+Compilador em TypeScript, C# como ajudante por agora pela facilidade
+de manutencao. C++ entra quando a placa ou a velocidade chamarem.
