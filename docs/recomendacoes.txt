@@ -1,0 +1,49 @@
+RECOMENDACOES PARA O FUTURO DA ROLKAN
+=====================================
+
+Texto puro para inteligencia artificial ler e codar.
+A versao para humano e recomendacoes.md, no mesmo diretorio.
+
+CURTO PRAZO: FECHAR A V1
+------------------------
+
+1. String com espaco como um token so: trocar o split por leitura
+   caractere por caractere; ao encontrar aspas, ler ate a proxima.
+2. Parser: transformar a lista de { expr } / { value } na arvore do
+   programa, com erro claro quando a sequencia nao faz sentido.
+3. Interpretador: executar const + print de ponta a ponta.
+   Essa e a linha de chegada da v1.
+4. Erro com posicao: cada token guardar onde nasceu no codigo
+   (linha e coluna), para o erro apontar o lugar exato.
+
+MEDIO PRAZO: A LINGUAGEM CRESCE
+-------------------------------
+
+5. Funcoes: declaracao, parametros com tipo, chamada e retorno.
+6. Variavel mutavel: algo como let, para o que muda.
+7. Condicoes e repeticao: if, else, while, com bloco { }.
+8. Operacoes: soma, comparacao e concatenacao de texto, com tipo
+   conferido antes de executar.
+9. Testes do compilador: casos fixos de entrada e saida para cada
+   etapa, rodando a cada mudanca.
+
+LONGO PRAZO: QUANDO A BASE ESTIVER FIRME
+----------------------------------------
+
+10. Modulos: um arquivo .rolk importar outro.
+11. Biblioteca padrao pequena: texto, numero, arquivo e tempo,
+    so o essencial.
+12. Bytecode: compilar a arvore para uma forma compacta que um
+    interpretador pequeno executa em qualquer lugar, inclusive numa
+    placa como a ESP32.
+13. Editor: destaque de sintaxe para .rolk nos editores comuns.
+
+O QUE NAO FAZER
+---------------
+
+- Nao virar linguagem "para IA" nem seguir hype: a Rolkan e normal,
+  feita para humano escrever e humano ler.
+- Nao adicionar recurso antes da v1 fechar. Primeiro funcionando,
+  depois bonito.
+- Nao quebrar a estrutura de tokens sem motivo forte: { expr } e
+  { value }, um campo por objeto, e a identidade do desenho.
