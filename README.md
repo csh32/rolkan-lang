@@ -25,6 +25,7 @@ Para humano, em Markdown interpretado:
 - [ARCHITECTURE.md](ARCHITECTURE.md) — o desenho do projeto e as
   decisões
 - [SECURITY.md](SECURITY.md) — segurança do compilador e do repositório
+- [FUTURE.md](FUTURE.md) — como a futura sintaxe e o uso devem ser
 - [docs/guia.md](docs/guia.md) — guia de uso
 - [docs/arquitetura.md](docs/arquitetura.md) — arquitetura detalhada
 - [docs/exemplo.md](docs/exemplo.md) — exemplo explicado linha por linha
@@ -41,6 +42,7 @@ Para agente de IA, em texto puro:
 - [docs/linguagem.txt](docs/linguagem.txt)
 - [docs/compilador.txt](docs/compilador.txt)
 - [docs/seguranca.txt](docs/seguranca.txt)
+- [docs/futuro.txt](docs/futuro.txt)
 
 ## Estado atual
 
