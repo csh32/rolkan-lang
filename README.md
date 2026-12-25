@@ -19,14 +19,17 @@ print text
 
 O compilador é escrito em TypeScript e trabalha em etapas:
 
-1. **Tokenizer** — lê o código e fatia em tokens:
+1. **Tokenizer** — lê o código e fatia em tokens. Cada item da lista é um objeto com um campo só: `{ expr }` para palavra-chave e símbolo, `{ value }` para nome e valor:
 
    ```json
    [
-     { "type": "__Const" },
-     { "type": "__String" },
-     { "type": "__Identifier", "value": "text" },
-     { "type": "__Equal" }
+     { "expr": "__Const" },
+     { "expr": "__String" },
+     { "value": "text" },
+     { "expr": "__Equal" },
+     { "value": "Você é feliz" },
+     { "expr": "__Print" },
+     { "value": "text" }
    ]
    ```
 
@@ -34,6 +37,8 @@ O compilador é escrito em TypeScript e trabalha em etapas:
 3. **Interpretador** — executa a árvore, sabendo exatamente onde cada erro acontece
 
 Trabalhar com tokens estruturados deixa o erro fácil de localizar e a memória fácil de rastrear: cada valor nasce num passo conhecido.
+
+Detalhes em [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Estado atual
 
