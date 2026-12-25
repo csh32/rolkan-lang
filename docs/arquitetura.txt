@@ -1,0 +1,73 @@
+ARQUITETURA DA ROLKAN
+=====================
+
+Texto puro para inteligencia artificial ler e codar.
+A versao para humano e arquitetura.md, no mesmo diretorio.
+
+VISAO GERAL
+-----------
+
+codigo fonte
+    |
+    v
+[ Tokenizer ]     fatia o texto em tokens
+    |  lista de { expr } / { value }
+    v
+[ Parser ]        monta a arvore do programa
+    |  arvore
+    v
+[ Interpretador ] executa a arvore
+
+Cada etapa recebe o resultado da anterior e nao conhece as outras.
+Da para testar cada uma sozinha.
+
+1. TOKENIZER
+------------
+
+Le o codigo fonte e devolve uma lista plana de objetos, na ordem em que
+aparecem. Cada item tem um campo so:
+
+- { expr }: palavra-chave ou simbolo. Exemplos: __Const, __String,
+  __Equal, __Print.
+- { value }: nome ou valor. Exemplos: "text", "Voce e feliz".
+
+Token e sequencia, entao e lista, nao Map. Com Map, duas declaracoes
+com a mesma chave se apagariam. O tokenizer nao entende significado,
+so fatia.
+
+Limite conhecido da v1: a primeira versao separa por espaco, entao
+string com espaco dentro quebra em pedacos. A correcao e ler caractere
+por caractere, das aspas iniciais ate as proximas aspas.
+
+2. PARSER
+---------
+
+Le a lista de { expr } / { value } e monta a arvore do programa.
+E aqui que __Const + __String + nome + __Equal + valor viram uma
+declaracao, e que o corpo de uma funcao vira lista de comandos aninhada.
+
+3. INTERPRETADOR
+----------------
+
+Executa a arvore de cima para baixo. Forma estruturada no meio da duas
+vantagens:
+
+- Erro localizado: cada instrucao e um passo conhecido, entao da para
+  dizer onde quebrou.
+- Memoria rastreavel: cada valor nasce num passo conhecido e morre
+  quando sai de escopo.
+
+POR QUE TYPESCRIPT
+------------------
+
+Em producao roda o JavaScript compilado, sem diferenca de velocidade.
+O ganho e no desenvolvimento: o formato de cada etapa e um contrato.
+Codigo fonte do usuario e entrada externa, entao cada etapa valida o
+que recebe com if comum.
+
+DECISOES
+--------
+
+- Linguagem normal: sem ser para IA, sem ser de startup.
+- Primeiro funcionando, depois bonito.
+- Tudo num compilador so por enquanto.
