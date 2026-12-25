@@ -6,7 +6,7 @@
 <title>Rolkan</title>
 <meta name="description" content="Rolkan — uma linguagem normal, feita à mão. Sintaxe clara, tipos explícitos, erro fácil de localizar.">
 <meta name="theme-color" content="#12081f">
-<link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="theme.css?v=3">
 </head>
 <body>
 <main>
@@ -16,23 +16,26 @@
   <p class="specs"><strong>tipos</strong> explícitos · <strong>tokens</strong> estruturados · <strong>erro</strong> localizado · <strong>sintaxe</strong> clara</p>
   <p>Sem ser para IA. Sem ser de startup. Só uma linguagem — feita para humano escrever e humano ler, com um compilador construído peça por peça.</p>
   <p>Isso é a Rolkan. E nada além disso.</p>
+
   <h2>1. Rolkan é <strong>CLARA</strong>.</h2>
   <p>O tipo vem escrito, a constante se declara, o <code>print</code> mostra. Nada escondido:</p>
   <pre><code><span class="kw">const</span> <span class="tp">string</span> text = <span class="str">"Você é feliz"</span>;
 <span class="kw">print</span> text</code></pre>
+
   <h2>2. Rolkan é <strong>ESTRUTURADA</strong>.</h2>
   <p>O tokenizer fatia o código em objetos de um campo só: <code>{ expr }</code> para palavra-chave e símbolo, <code>{ value }</code> para nome e valor. O parser lê essa lista e monta a árvore do programa.</p>
-  <pre><code>[
-  { <span class="str">"expr"</span>: <span class="tp">"__Const"</span> },
-  { <span class="str">"expr"</span>: <span class="tp">"__String"</span> },
-  { <span class="str">"value"</span>: <span class="str">"text"</span> },
-  { <span class="str">"expr"</span>: <span class="tp">"__Equal"</span> },
-  { <span class="str">"value"</span>: <span class="str">"Você é feliz"</span> },
-  { <span class="str">"expr"</span>: <span class="tp">"__Print"</span> },
-  { <span class="str">"value"</span>: <span class="str">"text"</span> }
-]</code></pre>
+  <p>Não acredita? Escreve aí embaixo e vê os tokens nascerem:</p>
+  <div class="demo">
+    <label for="codigo">teu código .rolk</label>
+    <textarea id="codigo" rows="3" spellcheck="false">const string text = "Você é feliz";
+print text</textarea>
+    <label>tokens</label>
+    <pre id="tokens" aria-live="polite"></pre>
+  </div>
+
   <h2>3. Rolkan <strong>LOCALIZA</strong> o erro.</h2>
   <p>Cada instrução é um passo conhecido. Se quebrar, o interpretador sabe dizer onde quebrou — e cada valor nasce num passo conhecido e morre quando sai de escopo, então dá para rastrear a memória.</p>
+
   <h2>4. Comece.</h2>
   <h3>4.1. Veja o exemplo</h3>
   <p>O programa de exemplo mora em <a href="https://github.com/csh32/rolkan-lang/blob/main/Program/example.rolk">Program/example.rolk</a>, e os tokens dele em <a href="https://github.com/csh32/rolkan-lang/blob/main/Program/example.json">Program/example.json</a>.</p>
@@ -47,10 +50,69 @@
     <li>Funções</li>
   </ul>
   <p>Imperfeito por enquanto, e tudo bem: primeiro funcionando, depois bonito.</p>
+
   <h2>5. Referências.</h2>
   <p>Repositório: <a href="https://github.com/csh32/rolkan-lang">csh32/rolkan-lang</a> no GitHub.</p>
   <p>A Rolkan ainda está nascendo. Espere bugs — e, se achar um, conte.</p>
 </main>
 <footer><p>Rolkan — feita à mão, sem hype.</p></footer>
+<script>
+const EXPR = {
+  const: "__Const", print: "__Print",
+  string: "__String", int: "__Int", bool: "__Bool",
+  "=": "__Equal", ";": "__Semicolon",
+  "(": "__OpenParen", ")": "__CloseParen",
+  "{": "__OpenBrace", "}": "__CloseBrace"
+};
+
+function tokenizar(codigo) {
+  const tokens = [];
+  let i = 0;
+  while (i < codigo.length) {
+    const c = codigo[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === '"') {
+      let j = i + 1;
+      while (j < codigo.length && codigo[j] !== '"') j++;
+      tokens.push({ value: codigo.slice(i + 1, j) });
+      i = j + 1;
+      continue;
+    }
+    if (/[A-Za-z_]/.test(c)) {
+      let j = i;
+      while (j < codigo.length && /[A-Za-z0-9_]/.test(codigo[j])) j++;
+      const palavra = codigo.slice(i, j);
+      if (EXPR[palavra]) tokens.push({ expr: EXPR[palavra] });
+      else tokens.push({ value: palavra });
+      i = j;
+      continue;
+    }
+    if (/[0-9]/.test(c)) {
+      let j = i;
+      while (j < codigo.length && /[0-9]/.test(codigo[j])) j++;
+      tokens.push({ value: codigo.slice(i, j) });
+      i = j;
+      continue;
+    }
+    if (EXPR[c]) { tokens.push({ expr: EXPR[c] }); i++; continue; }
+    tokens.push({ value: c });
+    i++;
+  }
+  return tokens;
+}
+
+const entrada = document.getElementById("codigo");
+const saida = document.getElementById("tokens");
+
+function mostrar() {
+  const tokens = tokenizar(entrada.value);
+  saida.textContent = tokens.length
+    ? "[\n" + tokens.map(t => "  " + JSON.stringify(t)).join(",\n") + "\n]"
+    : "[]";
+}
+
+entrada.addEventListener("input", mostrar);
+mostrar();
+</script>
 </body>
 </html>
