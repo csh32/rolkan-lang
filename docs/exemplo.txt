@@ -1,0 +1,55 @@
+EXEMPLO EXPLICADO DA ROLKAN
+===========================
+
+Texto puro para inteligencia artificial ler e codar.
+A versao para humano e exemplo.md, no mesmo diretorio.
+
+O PROGRAMA
+----------
+
+Arquivo Program/example.rolk:
+
+const string text = "Voce e feliz";
+print text
+
+Linha por linha:
+
+1. const: declara uma constante, um valor que nao muda.
+2. string: o tipo do valor, texto.
+3. text: o nome da constante.
+4. = : atribuicao, o que vem depois e o valor.
+5. "Voce e feliz": o texto, entre aspas. Espaco dentro das aspas faz
+   parte do texto.
+6. ; : fim da declaracao.
+7. print text: mostra o valor guardado em text.
+
+Resultado esperado: Voce e feliz
+
+OS TOKENS
+---------
+
+Arquivo Program/example.json. O tokenizer fatia o programa assim:
+
+[
+  { "expr": "__Const" },
+  { "expr": "__String" },
+  { "value": "text" },
+  { "expr": "__Equal" },
+  { "value": "Voce e feliz" },
+  { "expr": "__Print" },
+  { "value": "text" }
+]
+
+Cada item tem um campo so: { expr } para palavra-chave e simbolo,
+{ value } para nome e valor. O parser le essa lista e entende:
+declaracao de constante de texto chamada text, depois um print dela.
+O interpretador executa.
+
+OUTRO EXEMPLO
+-------------
+
+const int idade = 20;
+print idade
+
+Tokens: __Const, __Int, { value: "idade" }, __Equal,
+{ value: "20" }, __Semicolon, __Print, { value: "idade" }.
