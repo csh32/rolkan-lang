@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rolkan — uma linguagem normal, feita à mão</title>
+<meta name="description" content="Rolkan é uma linguagem de programação normal, feita à mão. Sem ser para IA. Sem ser de startup. Só uma linguagem.">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header>
+  <strong>Rolkan</strong>
+  <nav>
+    <a href="#como">Como ela se parece</a>
+    <a href="#dentro">Por dentro</a>
+    <a href="#estado">Estado</a>
+    <a href="https://github.com/csh32/rolkan-lang">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Uma linguagem normal,<br>feita à mão.</h1>
+    <p>Sem ser para IA. Sem ser de startup. Só uma linguagem — sintaxe clara, tipos explícitos e um compilador construído peça por peça.</p>
+  </section>
+
+  <section id="como">
+    <h2>Como ela se parece</h2>
+    <pre><code>const string text = "Você é feliz";
+print text</code></pre>
+    <ul>
+      <li><code>const</code> declara uma constante</li>
+      <li>o tipo vem explícito: <code>string</code>, <code>int</code>, <code>bool</code></li>
+      <li><code>print</code> mostra o valor</li>
+    </ul>
+  </section>
+
+  <section id="dentro">
+    <h2>Por dentro</h2>
+    <p>O compilador é escrito em TypeScript e trabalha em três etapas:</p>
+    <ol>
+      <li><strong>Tokenizer</strong> — fatia o código em tokens. Cada item é um objeto de um campo só: <code>{ expr }</code> para palavra-chave e símbolo, <code>{ value }</code> para nome e valor.</li>
+      <li><strong>Parser</strong> — lê os tokens e monta a árvore do programa.</li>
+      <li><strong>Interpretador</strong> — executa a árvore, sabendo exatamente onde cada erro acontece.</li>
+    </ol>
+    <pre><code>[
+  { "expr": "__Const" },
+  { "expr": "__String" },
+  { "value": "text" },
+  { "expr": "__Equal" },
+  { "value": "Você é feliz" },
+  { "expr": "__Print" },
+  { "value": "text" }
+]</code></pre>
+    <p>Tokens estruturados deixam o erro fácil de localizar e a memória fácil de rastrear: cada valor nasce num passo conhecido.</p>
+  </section>
+
+  <section id="estado">
+    <h2>Estado atual</h2>
+    <p>Em construção. A v1 mira o caminho completo de ponta a ponta:</p>
+    <ul class="check">
+      <li class="done">Tokenizer separando <code>const</code>, tipos, nomes, <code>=</code> e <code>print</code></li>
+      <li>String com espaço como um token só</li>
+      <li>Parser montando a árvore do programa</li>
+      <li>Interpretador executando <code>const</code> + <code>print</code></li>
+      <li>Funções</li>
+    </ul>
+    <p>Imperfeito por enquanto, e tudo bem: primeiro funcionando, depois bonito.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Rolkan — feita à mão, sem hype.</p>
+</footer>
+</body>
+</html>
