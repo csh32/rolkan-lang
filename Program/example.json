@@ -1,0 +1,23 @@
+[
+  {
+    "expr": "__Const"
+  },
+  {
+    "expr": "__String"
+  },
+  {
+    "value": "text"
+  },
+  {
+    "expr": "__Equal"
+  },
+  {
+    "value": "Você é feliz"
+  },
+  {
+    "expr": "__Print"
+  },
+  {
+    "value": "text"
+  }
+]
