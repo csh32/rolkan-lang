@@ -6,7 +6,7 @@
 <title>Rolkan</title>
 <meta name="description" content="Rolkan — uma linguagem normal, feita à mão. Sintaxe clara, tipos explícitos, erro fácil de localizar.">
 <meta name="theme-color" content="#fdfbf3">
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=6">
 </head>
 <body>
 <main>
@@ -58,10 +58,41 @@ print text</textarea>
   <h2>5. Referências.</h2>
   <p>Repositório: <a href="https://github.com/csh32/rolkan-lang">csh32/rolkan-lang</a> no GitHub.</p>
   <p>A Rolkan ainda está nascendo. Espere bugs — e, se achar um, conte.</p>
-  <h3>5.1. Documentação para humano</h3>
-  <p><a href="guia.md">guia.md</a> e <a href="recomendacoes.md">recomendacoes.md</a> — formatadas, para ler no navegador ou no GitHub.</p>
-  <h3>5.2. Documentação para agente</h3>
-  <p><a href="guia.txt">guia.txt</a> e <a href="recomendacoes.txt">recomendacoes.txt</a> — a mesma documentação em texto puro, para inteligência artificial ler e codar sem ruído. As regras do repositório para agentes estão no <a href="https://github.com/csh32/rolkan-lang/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+  <p>Cada documento existe em duas versões: <strong>.md</strong> formatado para humano e <strong>.txt</strong> em texto puro para agente de IA ler e codar. As regras do repositório para agentes estão no <a href="https://github.com/csh32/rolkan-lang/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+  <div class="docs-grade">
+    <div class="doc-item">
+      <strong>Guia</strong>
+      <p>Primeiro programa, etapas do compilador e tabela de palavras e símbolos.</p>
+      <div class="botoes">
+        <a class="botao" href="guia.md">guia.md</a>
+        <a class="botao claro" href="guia.txt">guia.txt</a>
+      </div>
+    </div>
+    <div class="doc-item">
+      <strong>Arquitetura</strong>
+      <p>Tokenizer, parser e interpretador: o desenho e o porquê de cada decisão.</p>
+      <div class="botoes">
+        <a class="botao" href="arquitetura.md">arquitetura.md</a>
+        <a class="botao claro" href="arquitetura.txt">arquitetura.txt</a>
+      </div>
+    </div>
+    <div class="doc-item">
+      <strong>Exemplo</strong>
+      <p>O programa de exemplo e os tokens dele, explicados passo a passo.</p>
+      <div class="botoes">
+        <a class="botao" href="exemplo.md">exemplo.md</a>
+        <a class="botao claro" href="exemplo.txt">exemplo.txt</a>
+      </div>
+    </div>
+    <div class="doc-item">
+      <strong>Recomendações</strong>
+      <p>Para onde a Rolkan pode ir, na ordem que faz sentido — e o que não fazer.</p>
+      <div class="botoes">
+        <a class="botao" href="recomendacoes.md">recomendacoes.md</a>
+        <a class="botao claro" href="recomendacoes.txt">recomendacoes.txt</a>
+      </div>
+    </div>
+  </div>
 </main>
 <footer><p>Rolkan — feita à mão, sem hype.</p></footer>
 <script>
