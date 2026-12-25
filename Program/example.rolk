@@ -1,0 +1,2 @@
+const string text = "Você é feliz";
+print text
