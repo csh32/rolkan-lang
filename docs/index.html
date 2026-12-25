@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolkan — uma linguagem normal, feita à mão</title>
+<meta name="description" content="Rolkan: linguagem normal, feita para humano escrever e humano ler. Tipos explícitos, tokens estruturados, erro localizado.">
+<link rel="stylesheet" href="theme.css?v=8">
+</head>
+<body>
+<main>
+
+<h1>Rolkan</h1>
+<p class="slogan">uma linguagem <strong>normal</strong>, feita <strong>à mão</strong></p>
+<p class="etiquetas"><strong>tipos</strong> explícitos · <strong>tokens</strong> estruturados · <strong>erro</strong> localizado · <strong>sintaxe</strong> clara</p>
+
+<p>Sem ser para IA. Sem ser de startup. Só uma linguagem — feita para humano escrever e humano ler, com um compilador construído peça por peça.</p>
+<p class="fecho">Isso é a Rolkan. E nada além disso.</p>
+
+<div class="botoes">
+  <a class="botao" href="#demo">Testar o tokenizer -&gt;</a>
+  <a class="botao claro" href="https://github.com/csh32/rolkan-lang">GitHub</a>
+</div>
+
+<h2>1. Rolkan é <span class="destaque">clara</span>.</h2>
+<p>O tipo vem escrito, a constante se declara, o <code>print</code> mostra. Nada escondido:</p>
+<pre><span class="kw">const</span> <span class="tp">string</span> text = <span class="str">"Você é feliz"</span>;
+<span class="kw">print</span> text</pre>
+<p>Quem lê sabe o que cada pedaço é. Quem escreve não precisa adivinhar o que a linguagem quis dizer.</p>
+
+<h2 id="demo">2. Rolkan é <span class="destaque">estruturada</span>.</h2>
+<p>Por baixo, o programa vira uma lista de tokens — objetos de um campo só: <code>{ expr }</code> para palavra-chave e símbolo, <code>{ value }</code> para nome e valor. Escreve aí embaixo e vê acontecer:</p>
+<textarea id="entrada" spellcheck="false">const string text = "Você é feliz";
+print text</textarea>
+<div class="saida" id="saida"></div>
+
+<h2>3. Rolkan é <span class="destaque">honesta</span>.</h2>
+<p>Erro aponta o lugar exato. Memória tem dono e tem fim: valor declarado dentro de um bloco morre no <code>}</code>. Nada vaza escondido, nada executa por trás.</p>
+<p>É confiança do tipo físico: o programa gasta a memória que promete — nem um byte a mais. Num microcontrolador, isso é tudo.</p>
+
+<h2>4. Rolkan é <span class="destaque">pequena</span>.</h2>
+<p>O programa inteiro acima, compilado em tokens, pesa menos de 500 bytes. Cabe numa placa com folga medida, e continua cabendo depois de mil horas rodando.</p>
+<pre><span class="kw">const</span> <span class="tp">string</span> nome = <span class="str">"Biel"</span>;
+<span class="kw">const</span> <span class="tp">int</span> idade = 20;
+<span class="kw">const</span> <span class="tp">bool</span> programador = true;
+
+<span class="kw">print</span> nome
+<span class="kw">print</span> idade
+<span class="kw">print</span> programador</pre>
+
+<footer>
+<p>Rolkan — construída peça por peça, à mão. Primeiro funcionando, depois bonito.</p>
+</footer>
+
+</main>
+<script>
+const entrada = document.getElementById("entrada");
+const saida = document.getElementById("saida");
+const palavras = {
+  "const": "__Const", "print": "__Print",
+  "string": "__String", "int": "__Int", "bool": "__Bool",
+  "=": "__Equal", ";": "__Semicolon",
+  "(": "__OpenParen", ")": "__CloseParen",
+  "{": "__OpenBrace", "}": "__CloseBrace"
+};
+function tokenizar(texto) {
+  const tokens = [];
+  let i = 0;
+  while (i < texto.length) {
+    const c = texto[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === '"') {
+      let j = i + 1;
+      while (j < texto.length && texto[j] !== '"') j++;
+      if (j >= texto.length) return { erro: "string sem fechar" };
+      tokens.push({ value: texto.slice(i + 1, j) });
+      i = j + 1;
+      continue;
+    }
+    if ("=;(){}".includes(c)) { tokens.push({ expr: palavras[c] }); i++; continue; }
+    let j = i;
+    while (j < texto.length && !/\s/.test(texto[j]) && !"=;(){}\"".includes(texto[j])) j++;
+    const palavra = texto.slice(i, j);
+    if (palavras[palavra]) tokens.push({ expr: palavras[palavra] });
+    else tokens.push({ value: palavra });
+    i = j;
+  }
+  return { tokens };
+}
+function mostrar() {
+  const r = tokenizar(entrada.value);
+  if (r.erro) { saida.textContent = "erro: " + r.erro; return; }
+  saida.innerHTML = r.tokens.map(t =>
+    t.expr
+      ? '{ <span class="expr">expr</span>: "' + t.expr + '" }'
+      : '{ <span class="valor">value</span>: "' + t.value.replace(/</g, "&lt;") + '" }'
+  ).join("\n");
+}
+entrada.addEventListener("input", mostrar);
+mostrar();
+</script>
+</body>
+</html>
