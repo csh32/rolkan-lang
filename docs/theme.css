@@ -33,19 +33,41 @@ h1 {
 .tagline { font-size: 25px; line-height: 1.35; margin-bottom: 10px; }
 .tagline strong, .specs strong { color: var(--accent); }
 .specs { color: var(--muted); margin-bottom: 28px; font-size: 17px; }
-.botoes { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+.botoes { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
 .botao {
-  display: inline-block;
+  display: inline-flex; align-items: center; gap: 10px;
   background: var(--accent);
   color: #fff;
   border: 4px solid var(--accent);
-  padding: 10px 22px;
-  font-weight: 700; font-size: 16px;
+  padding: 12px 26px;
+  font-weight: 700; font-size: 16px; letter-spacing: .3px;
   text-decoration: none;
+  box-shadow: 5px 5px 0 #1c1a15;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
-.botao:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
-.botao.claro { background: transparent; color: var(--accent); }
+.botao::after { content: "->"; font-family: ui-monospace, monospace; font-weight: 700; }
+.botao:hover {
+  background: var(--accent-hover); border-color: var(--accent-hover); color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #1c1a15;
+}
+.botao:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #1c1a15; }
+.botao.claro { background: var(--surface); color: var(--accent); }
 .botao.claro:hover { background: var(--accent); color: #fff; }
+.docs-grade {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  margin-bottom: 18px;
+}
+.doc-item {
+  border: 1px solid var(--border); background: var(--surface);
+  padding: 18px;
+}
+.doc-item strong { display: block; margin-bottom: 6px; }
+.doc-item p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+.doc-item .botoes { margin-bottom: 0; gap: 10px; }
+.doc-item .botao { padding: 7px 16px; font-size: 14px; border-width: 3px; box-shadow: 4px 4px 0 #1c1a15; }
+.doc-item .botao::after { content: ""; }
+@media (max-width: 560px) { .docs-grade { grid-template-columns: 1fr; } }
 h2 { font-size: 28px; margin: 60px 0 16px; padding-top: 28px; border-top: 1px solid var(--border); }
 h2 strong { color: var(--accent); }
 h3 { font-size: 20px; margin: 32px 0 12px; }
