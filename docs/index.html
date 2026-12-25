@@ -15,29 +15,28 @@
 <meta name="twitter:title" content="Rolkan — uma linguagem normal, feita à mão">
 <meta name="twitter:description" content="Tipos explícitos, tokens estruturados, erro localizado, memória previsível. Sem ser para IA. Sem ser de startup.">
 <meta name="theme-color" content="#7f1d1d">
-<link rel="stylesheet" href="theme.css?v=12">
+<link rel="stylesheet" href="theme.css?v=13">
 </head>
 <body>
 
 <h1>Rolkan</h1>
 
-<p class="centro">uma linguagem <strong>normal</strong> que bloqueia <strong>erro bobo</strong> via <strong>tipo</strong></p>
-<p class="centro"><strong>tipos</strong> explícitos · <strong>tokens</strong> estruturados · <strong>erro</strong> localizado · <strong>memória</strong> previsível</p>
+<p class="centro">uma linguagem <strong>normal</strong>, feita à mão</p>
 
-<p>Num mundo onde a IA escreve cada vez mais código, o humano ainda precisa <strong>ler</strong> o que foi escrito — e entender sem adivinhar. A Rolkan é feita para isso: tipo escrito, constante declarada, nada escondido.</p>
+<p>Este livro apresenta a Rolkan. Ela é uma linguagem de programação normal — sem ser para inteligência artificial, sem ser de startup, sem promessa de revolucionar nada. Foi feita para humano escrever e humano ler, com um compilador construído peça por peça, à mão.</p>
 
-<p>Com <strong>tipos</strong>, a intenção fica precisa. Com <strong>tokens estruturados</strong>, o programa vira dado que humano e máquina leem do mesmo jeito. E com <strong>memória previsível</strong>, ele cabe numa placa e continua cabendo.</p>
+<p>Num mundo onde a máquina escreve cada vez mais código, o humano ainda precisa ler o que foi escrito. E ler exige entender sem adivinhar. É para isso que a Rolkan existe: tudo o que importa vem escrito, e nada acontece escondido.</p>
 
-<p class="centro">Isso é a Rolkan — e nada além disso.</p>
+<h2>Capítulo 1 — A linguagem</h2>
 
-<h2>1. Rolkan é CLARA.</h2>
-
-<p>O tipo vem escrito, a constante se declara, o <strong>print</strong> mostra:</p>
+<p>Um programa em Rolkan se parece com isto:</p>
 
 <p class="codigo">const string text = "Você é feliz";
 print text</p>
 
-<p>Quem lê sabe o que cada pedaço é. Quem escreve não precisa adivinhar o que a linguagem quis dizer. São três tipos — <strong>string</strong>, <strong>int</strong> e <strong>bool</strong> — e cada comando fecha com <strong>;</strong>, cada bloco com <strong>{ }</strong>.</p>
+<p>Na primeira linha, uma constante chamada <strong>text</strong> é declarada. O tipo dela, <strong>string</strong>, vem escrito antes do nome — quem lê sabe de imediato que ali mora um texto, e não um número nem um valor de verdade. Na segunda linha, o <strong>print</strong> mostra esse texto na tela. Nada além disso acontece, porque nada além disso foi pedido.</p>
+
+<p>São três os tipos da linguagem: <strong>string</strong> para texto, <strong>int</strong> para número inteiro e <strong>bool</strong> para verdadeiro ou falso. Cada comando termina com ponto e vírgula, e cada bloco de comandos se fecha entre chaves. Um programa um pouco maior:</p>
 
 <p class="codigo">const string nome = "Biel";
 const int idade = 20;
@@ -47,9 +46,13 @@ print nome
 print idade
 print programador</p>
 
-<h2>2. Rolkan é ESTRUTURADA.</h2>
+<p>Três constantes, uma de cada tipo, e três ordens de mostrar. A saída é o nome, a idade e o valor de verdade, um em cada linha. Quem nunca viu a linguagem entende o programa inteiro na primeira leitura — e essa é a medida de clareza que a Rolkan persegue.</p>
 
-<p>Por baixo, o programa vira uma lista de tokens — objetos de um campo só: <strong>{ expr }</strong> para palavra-chave e símbolo, <strong>{ value }</strong> para nome e valor. O programa acima, compilado:</p>
+<h2>Capítulo 2 — Por baixo do texto</h2>
+
+<p>Antes de rodar, o programa é traduzido. A primeira etapa do compilador, o <strong>tokenizer</strong>, lê o texto e o transforma numa lista de tokens. Cada token é um objeto de um campo só: <strong>{ expr }</strong> quando é palavra-chave ou símbolo da linguagem, <strong>{ value }</strong> quando é nome ou valor escrito por quem programa.</p>
+
+<p>O primeiro programa deste livro, traduzido, vira isto:</p>
 
 <p class="codigo">[
   { expr: "__Const" },
@@ -62,27 +65,33 @@ print programador</p>
   { value: "text" }
 ]</p>
 
-<p>Os dados, medidos: <strong>8 tokens</strong>, <strong>162 bytes</strong> em JSON minificado, <strong>103 bytes</strong> comprimido. Um programa inteiro pesa menos que uma frase desta página. Numa placa com 16 MB de flash, cabem dezenas de milhares de programas assim.</p>
+<p>Repare na regularidade: toda declaração segue o mesmo desenho de seis itens, e todo <strong>print</strong> segue um desenho de dois. É essa regularidade que torna o restante do compilador simples. Os números, medidos: são <strong>8 tokens</strong>, que ocupam <strong>162 bytes</strong> em formato compacto e <strong>103 bytes</strong> comprimidos. Um programa inteiro pesa menos que uma frase deste capítulo.</p>
 
-<h2>3. Rolkan é HONESTA.</h2>
+<p>Como o programa vira dado estruturado antes de virar execução, humano e máquina leem a mesma coisa do mesmo jeito. Uma inteligência artificial pode ler essa lista, explicar o programa, apontar um erro — sem precisar escrever código no lugar de ninguém. Quem codar continua sendo o humano.</p>
 
-<p>Cada instrução é um passo conhecido. Quando quebra, o erro aponta o lugar exato — não três linhas depois. Valor declarado dentro de um bloco morre no <strong>}</strong>: nada vaza escondido, nada executa por trás.</p>
+<h2>Capítulo 3 — Erro e memória</h2>
 
-<p>É confiança do tipo físico: o programa gasta a memória que promete, nem um byte a mais. Num microcontrolador, onde memória não é elástica e ninguém reinicia o programa no meio da noite, isso é tudo.</p>
+<p>Cada instrução da Rolkan é um passo conhecido. Quando algo quebra, o erro aponta o lugar exato onde quebrou — não três linhas depois, não num arquivo que ninguém abriu. Erro claro é uma escolha de desenho: a linguagem prefere recusar com explicação a aceitar em silêncio e falhar mais tarde.</p>
 
-<h2>4. O compilador.</h2>
+<p>Com a memória acontece o mesmo. Todo valor nasce num passo conhecido e morre no fim do bloco onde foi declarado. Nada vaza escondido, nada continua ocupando espaço depois de deixar de ser usado. O programa gasta a memória que promete, nem um byte a mais.</p>
 
-<p>Três etapas separadas, cada uma testável sozinha: o <strong>tokenizer</strong> transforma texto em lista de tokens, o <strong>parser</strong> monta a árvore comando por comando, e o <strong>interpretador</strong> executa com erro localizado e memória rastreável.</p>
+<p>Num computador comum, isso é conforto. Num microcontrolador — uma placa pequena, com memória contada, rodando sozinha no meio da noite — isso é a diferença entre funcionar e travar. É para esse mundo também que a Rolkan é desenhada: compilar é trabalho de uma vez, no computador de quem constrói; rodar é leve sempre, em qualquer lugar.</p>
 
-<p>TypeScript no cérebro, C# ajudante por agora pela facilidade de manutenção, C++ quando a placa ou a velocidade chamarem. Compilar é trabalho de uma vez, no computador de quem constrói; rodar é leve sempre.</p>
+<h2>Capítulo 4 — O compilador</h2>
 
-<h2>5. Estado atual.</h2>
+<p>O compilador tem três etapas separadas, e cada uma pode ser testada sozinha. O <strong>tokenizer</strong> transforma texto em lista de tokens. O <strong>parser</strong> monta a árvore do programa, comando por comando, fechando cada um no ponto e vírgula. O <strong>interpretador</strong> executa a árvore, com erro localizado e memória rastreável.</p>
 
-<p>Feito: o tokenizer separando <strong>const</strong>, tipos, nomes, <strong>=</strong> e <strong>print</strong>. A caminho: string com espaço como um token só, o parser, o interpretador executando <strong>const</strong> + <strong>print</strong> de ponta a ponta, e depois funções. Primeiro funcionando, depois bonito.</p>
+<p>Hoje, o cérebro do compilador é escrito em TypeScript. O C# entra como ajudante, pela facilidade de manutenção. O C++ fica para quando a placa ou a velocidade chamarem. Nenhuma etapa é mágica: o que quem escreve vê é o que o compilador vê.</p>
 
-<p>O código mora no <a href="https://github.com/csh32/rolkan-lang">GitHub</a>. A apresentação completa está no <a href="https://github.com/csh32/rolkan-lang/blob/main/README.md">README</a>.</p>
+<h2>Capítulo 5 — Estado da obra</h2>
 
-<p class="rodape">Rolkan — primeiro funcionando, depois bonito.</p>
+<p>Este livro descreve uma linguagem em construção, e seria desonesto fingir o contrário. O que já existe: o tokenizer separando <strong>const</strong>, tipos, nomes, o sinal de igual e o <strong>print</strong>. O que vem a seguir, nesta ordem: a string com espaço como um token só, o parser montando a árvore, o interpretador executando declaração e <strong>print</strong> de ponta a ponta — e só depois, funções.</p>
+
+<p>Primeiro funcionando, depois bonito. A primeira versão fecha quando um programa simples rodar inteiro, do texto à saída na tela. Até lá, cada peça nova entra porque a anterior ficou pronta, e não porque o calendário mandou.</p>
+
+<p>O código mora no <a href="https://github.com/csh32/rolkan-lang">GitHub</a>, e a apresentação resumida está no <a href="https://github.com/csh32/rolkan-lang/blob/main/README.md">README</a>. Quem quiser acompanhar a construção pode olhar peça por peça, como este livro foi escrito: capítulo por capítulo.</p>
+
+<p class="rodape">Isso é a Rolkan — e nada além disso.</p>
 
 </body>
 </html>
