@@ -52,3 +52,24 @@ footer { max-width: 680px; margin: 0 auto; padding: 24px; border-top: 1px solid 
   body { font-size: 18px; } main { padding-top: 48px; }
   .tagline { font-size: 23px; } h2 { font-size: 25px; }
 }
+
+.demo { margin-bottom: 18px; }
+.demo label {
+  display: block;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.demo textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 15px; line-height: 1.55;
+  padding: 18px; margin-bottom: 18px;
+  resize: vertical; outline: none;
+}
+.demo textarea:focus { border-color: var(--accent); }
+.demo pre { margin-bottom: 0; min-height: 120px; }
