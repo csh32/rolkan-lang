@@ -2,52 +2,54 @@
 
 body {
   background: #fdfbf3;
-  color: #4a3f33;
-  font-family: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", monospace;
-  font-size: 16.5px;
-  line-height: 1.8;
-  max-width: 760px;
+  color: #3a2f24;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.85;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 56px 24px 96px;
+  padding: 72px 24px 96px;
 }
 
 h1 {
-  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
-  font-size: 64px;
-  font-weight: 500;
-  letter-spacing: -1px;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
   text-align: center;
   color: #2b2118;
+  line-height: 1.1;
 }
 
 h2 {
-  font-size: 21px;
-  font-weight: 400;
+  font-size: 26px;
+  font-weight: 700;
   color: #2b2118;
-  margin-top: 56px;
-  padding-top: 36px;
+  margin-top: 64px;
+  padding-top: 40px;
   border-top: 1px solid #e8dfc9;
 }
 
-p { margin-top: 24px; }
+p { margin-top: 24px; text-align: justify; hyphens: auto; }
 p strong { color: #2b2118; }
-p.centro { text-align: center; color: #a3937f; }
+p.centro { text-align: center; color: #8a7a63; }
 p.centro strong { color: #2b2118; }
 p.codigo {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 14.5px;
+  line-height: 1.75;
+  text-align: left;
   background: #fffdf6;
   border: 1px solid #e8dfc9;
   padding: 18px 20px;
-  font-size: 14.5px;
-  line-height: 1.75;
   white-space: pre-wrap;
   word-break: break-word;
 }
-p.rodape { text-align: center; color: #b8a88f; font-size: 14px; margin-top: 72px; }
+p.rodape { text-align: center; color: #b8a88f; font-size: 15px; margin-top: 80px; }
 
 a { color: #7f1d1d; text-decoration: underline; text-underline-offset: 3px; }
 a:hover { color: #991b1b; }
 
 @media (max-width: 640px) {
-  h1 { font-size: 48px; }
-  body { font-size: 15.5px; padding: 40px 20px 72px; }
+  h1 { font-size: 42px; }
+  body { font-size: 17.5px; padding: 48px 20px 72px; }
 }
