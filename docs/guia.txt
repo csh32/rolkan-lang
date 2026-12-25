@@ -1,0 +1,84 @@
+GUIA DA ROLKAN
+==============
+
+Documentacao da linguagem Rolkan em texto puro, para inteligencia
+artificial ler e codar sem ruido de formatacao.
+A versao para humano e guia.md, no mesmo diretorio.
+
+O QUE E
+-------
+
+Rolkan e uma linguagem de programacao normal, feita a mao.
+Sem ser para IA. Sem ser de startup. So uma linguagem: sintaxe clara,
+tipos explicitos e um compilador construido peca por peca em TypeScript.
+
+PRIMEIRO PROGRAMA
+-----------------
+
+const string text = "Voce e feliz";
+print text
+
+- const declara uma constante
+- o tipo vem explicito: string, int, bool
+- print mostra o valor
+- arquivos da linguagem usam a extensao .rolk
+
+COMO O COMPILADOR FUNCIONA
+--------------------------
+
+Tres etapas, cada uma recebendo o resultado da anterior:
+
+1. Tokenizer: fatia o codigo em tokens. Cada item da lista e um objeto
+   de um campo so: { expr } para palavra-chave e simbolo, { value }
+   para nome e valor.
+2. Parser: le os tokens e monta a arvore do programa.
+3. Interpretador: executa a arvore, sabendo exatamente onde cada erro
+   acontece.
+
+Tokens do primeiro programa:
+
+[
+  { "expr": "__Const" },
+  { "expr": "__String" },
+  { "value": "text" },
+  { "expr": "__Equal" },
+  { "value": "Voce e feliz" },
+  { "expr": "__Print" },
+  { "value": "text" }
+]
+
+PALAVRAS E SIMBOLOS
+-------------------
+
+const  -> __Const
+print  -> __Print
+string -> __String
+int    -> __Int
+bool   -> __Bool
+=      -> __Equal
+;      -> __Semicolon
+(      -> __OpenParen
+)      -> __CloseParen
+{      -> __OpenBrace
+}      -> __CloseBrace
+
+Nome e valor viram { value }. Texto entre aspas e um valor so,
+mesmo com espaco dentro.
+
+ESTADO ATUAL
+------------
+
+[feito] Tokenizer separando const, tipos, nomes, = e print
+[falta] String com espaco como um token so
+[falta] Parser montando a arvore do programa
+[falta] Interpretador executando const + print
+[falta] Funcoes
+
+REGRAS PARA QUEM CODA NA ROLKAN
+-------------------------------
+
+- Respeite a estrutura de tokens: lista de objetos de um campo so,
+  { expr } ou { value }. Nao junte os dois campos num objeto.
+- Nao invente sintaxe que nao existe ainda. Se nao esta neste guia,
+  a linguagem nao tem.
+- Primeiro funcionando, depois bonito.
