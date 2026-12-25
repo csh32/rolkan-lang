@@ -5,38 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rolkan</title>
 <meta name="description" content="Rolkan — uma linguagem normal, feita à mão. Sintaxe clara, tipos explícitos, erro fácil de localizar.">
-<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#12081f">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <main>
+  <p class="kicker">csh32/rolkan-lang</p>
   <h1>Rolkan</h1>
-
   <p class="tagline">uma linguagem <strong>normal</strong>, feita <strong>à mão</strong></p>
   <p class="specs"><strong>tipos</strong> explícitos · <strong>tokens</strong> estruturados · <strong>erro</strong> localizado · <strong>sintaxe</strong> clara</p>
-
   <p>Sem ser para IA. Sem ser de startup. Só uma linguagem — feita para humano escrever e humano ler, com um compilador construído peça por peça.</p>
   <p>Isso é a Rolkan. E nada além disso.</p>
-
   <h2>1. Rolkan é <strong>CLARA</strong>.</h2>
   <p>O tipo vem escrito, a constante se declara, o <code>print</code> mostra. Nada escondido:</p>
-  <pre><code>const string text = "Você é feliz";
-print text</code></pre>
-
+  <pre><code><span class="kw">const</span> <span class="tp">string</span> text = <span class="str">"Você é feliz"</span>;
+<span class="kw">print</span> text</code></pre>
   <h2>2. Rolkan é <strong>ESTRUTURADA</strong>.</h2>
   <p>O tokenizer fatia o código em objetos de um campo só: <code>{ expr }</code> para palavra-chave e símbolo, <code>{ value }</code> para nome e valor. O parser lê essa lista e monta a árvore do programa.</p>
   <pre><code>[
-  { "expr": "__Const" },
-  { "expr": "__String" },
-  { "value": "text" },
-  { "expr": "__Equal" },
-  { "value": "Você é feliz" },
-  { "expr": "__Print" },
-  { "value": "text" }
+  { <span class="str">"expr"</span>: <span class="tp">"__Const"</span> },
+  { <span class="str">"expr"</span>: <span class="tp">"__String"</span> },
+  { <span class="str">"value"</span>: <span class="str">"text"</span> },
+  { <span class="str">"expr"</span>: <span class="tp">"__Equal"</span> },
+  { <span class="str">"value"</span>: <span class="str">"Você é feliz"</span> },
+  { <span class="str">"expr"</span>: <span class="tp">"__Print"</span> },
+  { <span class="str">"value"</span>: <span class="str">"text"</span> }
 ]</code></pre>
-
   <h2>3. Rolkan <strong>LOCALIZA</strong> o erro.</h2>
   <p>Cada instrução é um passo conhecido. Se quebrar, o interpretador sabe dizer onde quebrou — e cada valor nasce num passo conhecido e morre quando sai de escopo, então dá para rastrear a memória.</p>
-
   <h2>4. Comece.</h2>
   <h3>4.1. Veja o exemplo</h3>
   <p>O programa de exemplo mora em <a href="https://github.com/csh32/rolkan-lang/blob/main/Program/example.rolk">Program/example.rolk</a>, e os tokens dele em <a href="https://github.com/csh32/rolkan-lang/blob/main/Program/example.json">Program/example.json</a>.</p>
@@ -51,13 +47,10 @@ print text</code></pre>
     <li>Funções</li>
   </ul>
   <p>Imperfeito por enquanto, e tudo bem: primeiro funcionando, depois bonito.</p>
-
   <h2>5. Referências.</h2>
   <p>Repositório: <a href="https://github.com/csh32/rolkan-lang">csh32/rolkan-lang</a> no GitHub.</p>
   <p>A Rolkan ainda está nascendo. Espere bugs — e, se achar um, conte.</p>
 </main>
-<footer>
-  <p>Rolkan — feita à mão, sem hype.</p>
-</footer>
+<footer><p>Rolkan — feita à mão, sem hype.</p></footer>
 </body>
 </html>
