@@ -15,121 +15,74 @@
 <meta name="twitter:title" content="Rolkan — uma linguagem normal, feita à mão">
 <meta name="twitter:description" content="Tipos explícitos, tokens estruturados, erro localizado, memória previsível. Sem ser para IA. Sem ser de startup.">
 <meta name="theme-color" content="#7f1d1d">
-<link rel="stylesheet" href="theme.css?v=11">
+<link rel="stylesheet" href="theme.css?v=12">
 </head>
 <body>
 
-<header>
-  <nav>
-    <a href="#">~/rolkan</a>
-    <a href="#codigo">código</a>
-    <a href="#demo">testar</a>
-  </nav>
-  <nav>
-    <a href="https://github.com/csh32/rolkan-lang">github</a>
-    <a class="pegar" href="https://github.com/csh32/rolkan-lang">pegar Rolkan</a>
-  </nav>
-</header>
-
-<main>
-
 <h1>Rolkan</h1>
 
-<p class="slogan">uma linguagem <strong>normal</strong> que bloqueia <strong>erro bobo</strong> via <strong>tipo</strong></p>
-<p class="etiquetas"><strong>tipos</strong> explícitos · <strong>tokens</strong> estruturados · <strong>erro</strong> localizado · <strong>memória</strong> previsível</p>
+<p class="centro">uma linguagem <strong>normal</strong> que bloqueia <strong>erro bobo</strong> via <strong>tipo</strong></p>
+<p class="centro"><strong>tipos</strong> explícitos · <strong>tokens</strong> estruturados · <strong>erro</strong> localizado · <strong>memória</strong> previsível</p>
 
 <p>Num mundo onde a IA escreve cada vez mais código, o humano ainda precisa <strong>ler</strong> o que foi escrito — e entender sem adivinhar. A Rolkan é feita para isso: tipo escrito, constante declarada, nada escondido.</p>
 
 <p>Com <strong>tipos</strong>, a intenção fica precisa. Com <strong>tokens estruturados</strong>, o programa vira dado que humano e máquina leem do mesmo jeito. E com <strong>memória previsível</strong>, ele cabe numa placa e continua cabendo.</p>
 
-<p class="fecho">Isso é a Rolkan — e nada além disso.</p>
+<p class="centro">Isso é a Rolkan — e nada além disso.</p>
 
-<hr>
+<h2>1. Rolkan é CLARA.</h2>
 
-<h2 id="codigo"><span class="num">1.</span> Rolkan é <span class="destaque">clara</span>.</h2>
 <p>O tipo vem escrito, a constante se declara, o <strong>print</strong> mostra:</p>
-<pre><span class="kw">const</span> <span class="tp">string</span> text = <span class="str">"Você é feliz"</span>;
-<span class="kw">print</span> text</pre>
-<p>Quem lê sabe o que cada pedaço é. Quem escreve não precisa adivinhar o que a linguagem quis dizer.</p>
 
-<hr>
+<p class="codigo">const string text = "Você é feliz";
+print text</p>
 
-<h2><span class="num">2.</span> Rolkan é <span class="destaque">estruturada</span>.</h2>
-<p>Por baixo, o programa vira uma lista de tokens — objetos de um campo só: <strong>{ expr }</strong> para palavra-chave e símbolo, <strong>{ value }</strong> para nome e valor.</p>
-<pre>[
-  { <span class="expr">expr</span>: "__Const" },
-  { <span class="expr">expr</span>: "__String" },
-  { <span class="valor">value</span>: "text" },
-  { <span class="expr">expr</span>: "__Equal" },
-  { <span class="valor">value</span>: "Você é feliz" },
-  { <span class="expr">expr</span>: "__Semicolon" },
-  { <span class="expr">expr</span>: "__Print" },
-  { <span class="valor">value</span>: "text" }
-]</pre>
+<p>Quem lê sabe o que cada pedaço é. Quem escreve não precisa adivinhar o que a linguagem quis dizer. São três tipos — <strong>string</strong>, <strong>int</strong> e <strong>bool</strong> — e cada comando fecha com <strong>;</strong>, cada bloco com <strong>{ }</strong>.</p>
 
-<hr>
+<p class="codigo">const string nome = "Biel";
+const int idade = 20;
+const bool programador = true;
 
-<h2><span class="num">3.</span> Rolkan é <span class="destaque">honesta</span>.</h2>
-<p>Cada comando fecha com <strong>;</strong>, cada bloco com <strong>{ }</strong>. Quando quebra, o erro aponta o lugar exato — não três linhas depois. Valor declarado dentro de um bloco morre no <strong>}</strong>: nada vaza escondido, nada executa por trás.</p>
-<p>É confiança do tipo físico: o programa gasta a memória que promete, nem um byte a mais. Num microcontrolador, isso é tudo.</p>
+print nome
+print idade
+print programador</p>
 
-<hr>
+<h2>2. Rolkan é ESTRUTURADA.</h2>
 
-<h2 id="demo"><span class="num">4.</span> Testa <span class="destaque">aí</span>.</h2>
-<p>Escreve Rolkan e vê os tokens saírem em tempo real:</p>
-<textarea id="entrada" spellcheck="false">const string text = "Você é feliz";
-print text</textarea>
-<div class="saida" id="saida"></div>
+<p>Por baixo, o programa vira uma lista de tokens — objetos de um campo só: <strong>{ expr }</strong> para palavra-chave e símbolo, <strong>{ value }</strong> para nome e valor. O programa acima, compilado:</p>
 
-<footer>Rolkan — primeiro funcionando, depois bonito.</footer>
+<p class="codigo">[
+  { expr: "__Const" },
+  { expr: "__String" },
+  { value: "text" },
+  { expr: "__Equal" },
+  { value: "Você é feliz" },
+  { expr: "__Semicolon" },
+  { expr: "__Print" },
+  { value: "text" }
+]</p>
 
-</main>
+<p>Os dados, medidos: <strong>8 tokens</strong>, <strong>162 bytes</strong> em JSON minificado, <strong>103 bytes</strong> comprimido. Um programa inteiro pesa menos que uma frase desta página. Numa placa com 16 MB de flash, cabem dezenas de milhares de programas assim.</p>
 
-<script>
-const entrada = document.getElementById("entrada");
-const saida = document.getElementById("saida");
-const palavras = {
-  "const": "__Const", "print": "__Print",
-  "string": "__String", "int": "__Int", "bool": "__Bool",
-  "=": "__Equal", ";": "__Semicolon",
-  "(": "__OpenParen", ")": "__CloseParen",
-  "{": "__OpenBrace", "}": "__CloseBrace"
-};
-function tokenizar(texto) {
-  const tokens = [];
-  let i = 0;
-  while (i < texto.length) {
-    const c = texto[i];
-    if (/\s/.test(c)) { i++; continue; }
-    if (c === '"') {
-      let j = i + 1;
-      while (j < texto.length && texto[j] !== '"') j++;
-      if (j >= texto.length) return { erro: "string sem fechar" };
-      tokens.push({ value: texto.slice(i + 1, j) });
-      i = j + 1;
-      continue;
-    }
-    if ("=;(){}".includes(c)) { tokens.push({ expr: palavras[c] }); i++; continue; }
-    let j = i;
-    while (j < texto.length && !/\s/.test(texto[j]) && !"=;(){}\"".includes(texto[j])) j++;
-    const palavra = texto.slice(i, j);
-    if (palavras[palavra]) tokens.push({ expr: palavras[palavra] });
-    else tokens.push({ value: palavra });
-    i = j;
-  }
-  return { tokens };
-}
-function mostrar() {
-  const r = tokenizar(entrada.value);
-  if (r.erro) { saida.textContent = "erro: " + r.erro; return; }
-  saida.innerHTML = r.tokens.map(t =>
-    t.expr
-      ? '{ <span class="expr">expr</span>: "' + t.expr + '" }'
-      : '{ <span class="valor">value</span>: "' + t.value.replace(/</g, "&lt;") + '" }'
-  ).join("\n");
-}
-entrada.addEventListener("input", mostrar);
-mostrar();
-</script>
+<h2>3. Rolkan é HONESTA.</h2>
+
+<p>Cada instrução é um passo conhecido. Quando quebra, o erro aponta o lugar exato — não três linhas depois. Valor declarado dentro de um bloco morre no <strong>}</strong>: nada vaza escondido, nada executa por trás.</p>
+
+<p>É confiança do tipo físico: o programa gasta a memória que promete, nem um byte a mais. Num microcontrolador, onde memória não é elástica e ninguém reinicia o programa no meio da noite, isso é tudo.</p>
+
+<h2>4. O compilador.</h2>
+
+<p>Três etapas separadas, cada uma testável sozinha: o <strong>tokenizer</strong> transforma texto em lista de tokens, o <strong>parser</strong> monta a árvore comando por comando, e o <strong>interpretador</strong> executa com erro localizado e memória rastreável.</p>
+
+<p>TypeScript no cérebro, C# ajudante por agora pela facilidade de manutenção, C++ quando a placa ou a velocidade chamarem. Compilar é trabalho de uma vez, no computador de quem constrói; rodar é leve sempre.</p>
+
+<h2>5. Estado atual.</h2>
+
+<p>Feito: o tokenizer separando <strong>const</strong>, tipos, nomes, <strong>=</strong> e <strong>print</strong>. A caminho: string com espaço como um token só, o parser, o interpretador executando <strong>const</strong> + <strong>print</strong> de ponta a ponta, e depois funções. Primeiro funcionando, depois bonito.</p>
+
+<p>O código mora no <a href="https://github.com/csh32/rolkan-lang">GitHub</a>. A apresentação completa está no <a href="https://github.com/csh32/rolkan-lang/blob/main/README.md">README</a>.</p>
+
+<p class="rodape">Rolkan — primeiro funcionando, depois bonito.</p>
+
 </body>
 </html>
