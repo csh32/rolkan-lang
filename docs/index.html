@@ -5,98 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rolkan — uma linguagem normal, feita à mão</title>
 <meta name="description" content="Rolkan: linguagem normal, feita para humano escrever e humano ler. Tipos explícitos, tokens estruturados, erro localizado, memória previsível.">
-<link rel="stylesheet" href="theme.css?v=10">
+<link rel="stylesheet" href="theme.css?v=11">
 </head>
 <body>
 
 <header>
-  <div class="logo">Rolkan</div>
   <nav>
-    <a href="#codigo">Código</a>
-    <a href="#porque">Por que Rolkan</a>
-    <a href="#demo">Testar</a>
-    <a href="https://github.com/csh32/rolkan-lang">GitHub</a>
+    <a href="#">~/rolkan</a>
+    <a href="#codigo">código</a>
+    <a href="#demo">testar</a>
+  </nav>
+  <nav>
+    <a href="https://github.com/csh32/rolkan-lang">github</a>
+    <a class="pegar" href="https://github.com/csh32/rolkan-lang">pegar Rolkan</a>
   </nav>
 </header>
 
-<div class="hero">
-  <h1>Uma linguagem <span>normal</span>, feita à mão, para humano escrever e humano ler.</h1>
-  <p>Tipos explícitos, tokens estruturados, erro localizado e memória previsível. Sem ser para IA, sem ser de startup — só uma linguagem, construída peça por peça.</p>
-  <div class="botoes">
-    <a class="botao" href="#demo">Testar o tokenizer -&gt;</a>
-    <a class="botao claro" href="https://github.com/csh32/rolkan-lang">Ver no GitHub</a>
-  </div>
-</div>
+<main>
 
-<section id="codigo">
-  <h2>Código que se lê</h2>
-  <p>O tipo vem escrito, a constante se declara, o <code>print</code> mostra. E por baixo, o programa vira estrutura — não texto solto.</p>
-  <div class="duas">
-    <div>
-      <div class="rotulo">programa.rolk</div>
-      <pre><span class="kw">const</span> <span class="tp">string</span> nome = <span class="str">"Biel"</span>;
-<span class="kw">const</span> <span class="tp">int</span> idade = 20;
-<span class="kw">const</span> <span class="tp">bool</span> programador = true;
+<h1>Rolkan</h1>
 
-<span class="kw">print</span> nome
-<span class="kw">print</span> idade
-<span class="kw">print</span> programador</pre>
-    </div>
-    <div>
-      <div class="rotulo">compilado</div>
-      <pre>[
+<p class="slogan">uma linguagem <strong>normal</strong> que bloqueia <strong>erro bobo</strong> via <strong>tipo</strong></p>
+<p class="etiquetas"><strong>tipos</strong> explícitos · <strong>tokens</strong> estruturados · <strong>erro</strong> localizado · <strong>memória</strong> previsível</p>
+
+<p>Num mundo onde a IA escreve cada vez mais código, o humano ainda precisa <strong>ler</strong> o que foi escrito — e entender sem adivinhar. A Rolkan é feita para isso: tipo escrito, constante declarada, nada escondido.</p>
+
+<p>Com <strong>tipos</strong>, a intenção fica precisa. Com <strong>tokens estruturados</strong>, o programa vira dado que humano e máquina leem do mesmo jeito. E com <strong>memória previsível</strong>, ele cabe numa placa e continua cabendo.</p>
+
+<p class="fecho">Isso é a Rolkan — e nada além disso.</p>
+
+<hr>
+
+<h2 id="codigo"><span class="num">1.</span> Rolkan é <span class="destaque">clara</span>.</h2>
+<p>O tipo vem escrito, a constante se declara, o <strong>print</strong> mostra:</p>
+<pre><span class="kw">const</span> <span class="tp">string</span> text = <span class="str">"Você é feliz"</span>;
+<span class="kw">print</span> text</pre>
+<p>Quem lê sabe o que cada pedaço é. Quem escreve não precisa adivinhar o que a linguagem quis dizer.</p>
+
+<hr>
+
+<h2><span class="num">2.</span> Rolkan é <span class="destaque">estruturada</span>.</h2>
+<p>Por baixo, o programa vira uma lista de tokens — objetos de um campo só: <strong>{ expr }</strong> para palavra-chave e símbolo, <strong>{ value }</strong> para nome e valor.</p>
+<pre>[
   { <span class="expr">expr</span>: "__Const" },
   { <span class="expr">expr</span>: "__String" },
-  { <span class="valor">value</span>: "nome" },
+  { <span class="valor">value</span>: "text" },
   { <span class="expr">expr</span>: "__Equal" },
-  { <span class="valor">value</span>: "Biel" },
+  { <span class="valor">value</span>: "Você é feliz" },
   { <span class="expr">expr</span>: "__Semicolon" },
   { <span class="expr">expr</span>: "__Print" },
-  { <span class="valor">value</span>: "nome" }
+  { <span class="valor">value</span>: "text" }
 ]</pre>
-    </div>
-  </div>
-</section>
 
-<section id="porque">
-  <h2>Por que Rolkan</h2>
-  <div class="grade">
-    <div class="cartao">
-      <h3><span>Tipos</span> explícitos</h3>
-      <p><code>string</code>, <code>int</code> e <code>bool</code> escritos na declaração. Nada é adivinhado, nada muda de tipo escondido.</p>
-    </div>
-    <div class="cartao">
-      <h3><span>Erro</span> localizado</h3>
-      <p>Cada comando fecha com <code>;</code>, cada bloco com <code>{ }</code>. Quando quebra, o erro aponta o lugar exato — não três linhas depois.</p>
-    </div>
-    <div class="cartao">
-      <h3><span>Memória</span> previsível</h3>
-      <p>Valor nasce num passo conhecido e morre no fim do bloco. O programa gasta a memória que promete, nem um byte a mais. Cabe numa placa.</p>
-    </div>
-    <div class="cartao">
-      <h3><span>Tokens</span> estruturados</h3>
-      <p>Objetos de um campo só: <code>{ expr }</code> ou <code>{ value }</code>. Quem lê a lista entende sem manual — humano ou máquina.</p>
-    </div>
-    <div class="cartao">
-      <h3><span>Pequena</span> de verdade</h3>
-      <p>Um programa inteiro compilado pesa centenas de bytes. Compilar é trabalho de uma vez; rodar é leve sempre.</p>
-    </div>
-    <div class="cartao">
-      <h3><span>Feita</span> à mão</h3>
-      <p>Compilador construído peça por peça: tokenizer, parser, interpretador. Sem mágica, sem etapa escondida.</p>
-    </div>
-  </div>
-</section>
+<hr>
 
-<section id="demo">
-  <h2>Testa aí</h2>
-  <p>Escreve Rolkan e vê os tokens saírem em tempo real.</p>
-  <textarea id="entrada" spellcheck="false">const string text = "Você é feliz";
+<h2><span class="num">3.</span> Rolkan é <span class="destaque">honesta</span>.</h2>
+<p>Cada comando fecha com <strong>;</strong>, cada bloco com <strong>{ }</strong>. Quando quebra, o erro aponta o lugar exato — não três linhas depois. Valor declarado dentro de um bloco morre no <strong>}</strong>: nada vaza escondido, nada executa por trás.</p>
+<p>É confiança do tipo físico: o programa gasta a memória que promete, nem um byte a mais. Num microcontrolador, isso é tudo.</p>
+
+<hr>
+
+<h2 id="demo"><span class="num">4.</span> Testa <span class="destaque">aí</span>.</h2>
+<p>Escreve Rolkan e vê os tokens saírem em tempo real:</p>
+<textarea id="entrada" spellcheck="false">const string text = "Você é feliz";
 print text</textarea>
-  <div class="saida" id="saida"></div>
-</section>
+<div class="saida" id="saida"></div>
 
 <footer>Rolkan — primeiro funcionando, depois bonito.</footer>
+
+</main>
 
 <script>
 const entrada = document.getElementById("entrada");
